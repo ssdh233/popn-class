@@ -1,7 +1,7 @@
 async function wapper() {
   let domparser = new DOMParser();
 
-  const VERSION = "v2.5.5";
+  const VERSION = "v2.5.6";
   console.log("Running popn class script", VERSION);
 
   const loadingEl = document.createElement("div");
@@ -147,7 +147,8 @@ async function wapper() {
         realPokkura: parseFloat(doc.querySelector("#popnclass").textContent.trim()) || null,
       })
     ),
-    // 新曲 (version=29): lv49, 48, 47, 46 — 歴代=VERSION前提なのでそのまま使う
+    // 新曲 (version=29): lv50, 49, 48, 47, 46 — 歴代=VERSION前提なのでそのまま使う
+    fetchAllLevelPages(29, 50),
     fetchAllLevelPages(29, 49),
     fetchAllLevelPages(29, 48),
     fetchAllLevelPages(29, 47),
@@ -158,9 +159,9 @@ async function wapper() {
     fetchAllLevelPages(-1, 48),
   ]);
 
-  const newSongs = songPages.slice(0, 4).flat();
+  const newSongs = songPages.slice(0, 5).flat();
   const newSongNos = new Set(newSongs.map((s) => s.no));
-  const oldSongs = songPages.slice(4).flat().filter((s) => !newSongNos.has(s.no));
+  const oldSongs = songPages.slice(5).flat().filter((s) => !newSongNos.has(s.no));
 
   const top20New = [...newSongs].sort((a, b) => b.point - a.point).slice(0, 20);
 
